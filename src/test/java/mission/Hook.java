@@ -1,8 +1,9 @@
 package mission;
 
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import cucumber.api.java.Before;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.OutputType;
@@ -11,6 +12,7 @@ import org.openqa.selenium.TakesScreenshot;
 import java.io.File;
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.time.Duration;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
@@ -24,9 +26,7 @@ public class Hook extends BasePage {
     public void initializeTest() {
         browsersetup.selectBrowser();
         driver.manage().deleteAllCookies();
-        driver.manage().timeouts().pageLoadTimeout(WAIT_SEC, TimeUnit.SECONDS);
-        driver.manage().timeouts().implicitlyWait(WAIT_SEC, TimeUnit.SECONDS);
-        driver.manage().timeouts().setScriptTimeout(WAIT_SEC, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         new iniClass();
     }
 
@@ -45,7 +45,7 @@ public class Hook extends BasePage {
             e.printStackTrace();
         }
         driver.close();
-        //Handling the NoSuchSessionException with Firefox browser after close
+//      Handling the NoSuchSessionException with Firefox browser after close
         try {
             driver.quit();
         } catch (NoSuchSessionException ex) {

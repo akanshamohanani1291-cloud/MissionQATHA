@@ -8,6 +8,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 
 import java.text.MessageFormat;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BrowserSetup extends BasePage {
 
@@ -31,8 +33,19 @@ public class BrowserSetup extends BasePage {
 
         if (browser.equalsIgnoreCase("Chrome")) {
             //System.setProperty("webdriver.chrome.driver", CHROME_WIN);
+            ChromeOptions options = new ChromeOptions();
+            // Disable notifications
+            options.addArguments("--disable-notifications");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--incognito");
+            // Disable "Save password" popup
+            Map<String, Object> prefs = new HashMap<>();
+            prefs.put("credentials_enable_service", false);
+            prefs.put("profile.password_manager_enabled", false);
+
+            options.setExperimentalOption("prefs", prefs);
             WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
+            driver = new ChromeDriver(options);
         } else if (browser.equalsIgnoreCase("edge")) {
             //System.setProperty("webdriver.edge.driver", EDGE);
             WebDriverManager.edgedriver().setup();
